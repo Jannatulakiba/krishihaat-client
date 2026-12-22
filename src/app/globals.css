@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@plugin "daisyui" { themes: false; }
+@plugin "daisyui/theme" {
+  name: "haat"; default: true; color-scheme: light;
+  --color-base-100: #fbfcf8; --color-base-200: #eef2e6; --color-base-300: #d9e0cc;
+  --color-base-content: #17261b;
+  --color-primary: #1f5c38; --color-primary-content: #ffffff;
+  --color-secondary: #f2b21b; --color-secondary-content: #2a1d00;
+  --color-accent: #a8324a; --color-accent-content: #ffffff;
+  --radius-field: 0.5rem; --radius-box: 0.75rem;
+}
+@theme {
+  --font-display: var(--f-display), sans-serif;
+  --font-sans: var(--f-body), sans-serif;
+}
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
