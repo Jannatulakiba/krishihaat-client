@@ -9,7 +9,7 @@ const client = new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:2
 const optional = { type: "string", required: false } as const;
 
 export const auth = betterAuth({
-  database: mongodbAdapter(client.db()),
+  database: mongodbAdapter(client.db("Krishihat")),
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   socialProviders: {
     google: { clientId: process.env.GOOGLE_CLIENT_ID ?? "", clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "" },
