@@ -1,18 +1,28 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { auth } from "@/lib/auth";
 import Logo from "@/components/Logo";
+import Sidebar from "@/components/Sidebar";
 
-// Server-side check, so reloading a private route keeps a logged-in user there
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/login");
+  const { name, image, role } = session.user;
   return (
     <div className="min-h-screen">
-      <header className="flex items-center justify-between border-b border-base-300 p-4">
-        <Logo /><span>{session.user.name} ({session.user.role})</span>
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
+        <Logo />
+        <div className="flex items-center gap-3">
+          <Link href="/" className="link">Home</Link>
+          {image && <img src={image} alt="" className="h-9 w-9 rounded-full object-cover" />}
+          <span>{name}</span><span className="badge badge-secondary capitalize">{role}</span>
+        </div>
       </header>
-      <main className="p-4">{children}</main>
+      <div className="flex flex-col md:flex-row">
+        <Sidebar role={role ?? "user"} />
+        <main className="min-w-0 flex-1 p-4 md:p-6">{children}</main>
+      </div>
     </div>
   );
 }
