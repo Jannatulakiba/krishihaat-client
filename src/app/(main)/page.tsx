@@ -1,36 +1,50 @@
-"use client";
-import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import Hero from "@/components/Hero";
+import BatchCard from "@/components/BatchCard";
+import { getBatches } from "@/lib/batches";
 
-const seasons = [
-  { crop: "Lychee", months: "May – June" },
-  { crop: "Himsagar Mango", months: "May – July" },
-  { crop: "Chinigura Rice", months: "November – December" },
-  { crop: "Sundarbans Honey", months: "April – June" },
+export const dynamic = "force-dynamic";
+
+const steps = [
+  ["Choose a Harvest", "Pick a batch from a verified farmer group."],
+  ["Pre-order in kg", "Say how many kilos you want."],
+  ["Pay Securely", "Pay online through SSLCommerz."],
+  ["Get It Delivered", "It reaches you after harvest."],
+];
+const reasons = [
+  ["Fewer middlemen", "Your money goes to the farmer group."],
+  ["Traceable produce", "See the farm and district before you pay."],
+  ["Picked for you", "Orders are collected before harvest day."],
 ];
 
-export default function Home() {
-  const reduce = useReducedMotion();
+export default async function Home() {
+  const { batches } = await getBatches("available=true&limit=6").catch(() => ({ batches: [] }));
   return (
-    <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 md:grid-cols-[3fr_2fr] md:items-center">
-      <motion.div initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-        <h1 className="text-4xl font-bold sm:text-6xl">Pre-order this season’s harvest, straight from the farmer</h1>
-        <p className="mt-5 max-w-lg text-lg">Book your kilos before picking day. Verified farmer groups send them to your door after harvest.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/batches" className="btn btn-primary">Browse Harvests</Link>
-          <Link href="/register" className="btn btn-secondary">Sell Your Harvest</Link>
+    <>
+      <Hero />
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="mb-6 text-3xl font-bold">Open harvest batches</h2>
+        {batches.length === 0 ? <p>No harvest is open right now. Please check back soon.</p> : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{batches.map((b) => <BatchCard key={b._id} batch={b} />)}</div>
+        )}
+      </section>
+      <section className="bg-base-200">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="mb-6 text-3xl font-bold">How KrishiHaat works</h2>
+          <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map(([title, text], i) => (
+              <li key={title}><span className="text-3xl font-bold text-primary">{i + 1}</span><h3 className="text-xl font-semibold">{title}</h3><p>{text}</p></li>
+            ))}
+          </ol>
         </div>
-      </motion.div>
-      <div className="rounded-box border-2 border-dashed border-primary/40 bg-base-200 p-6">
-        <h2 className="text-2xl font-semibold">Harvest calendar</h2>
-        <ul className="mt-4 divide-y divide-base-300">
-          {seasons.map((s) => (
-            <li key={s.crop} className="flex justify-between gap-4 py-3">
-              <span className="font-semibold">{s.crop}</span><span>{s.months}</span>
-            </li>
+      </section>
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <h2 className="mb-6 text-3xl font-bold">Why buy from farmers</h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          {reasons.map(([title, text]) => (
+            <div key={title} className="border-l-4 border-secondary pl-4"><h3 className="text-xl font-semibold">{title}</h3><p>{text}</p></div>
           ))}
-        </ul>
-      </div>
-    </section>
+        </div>
+      </section>
+    </>
   );
 }

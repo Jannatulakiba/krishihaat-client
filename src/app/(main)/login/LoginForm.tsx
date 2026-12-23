@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -22,11 +23,22 @@ export default function LoginForm({ next }: { next: string }) {
     router.refresh();
   }
 
+
+    useEffect(() => {
+    const error = new URLSearchParams(window.location.search).get("error");
+    if (!error) return;
+    const timer = setTimeout(() => toast.error(error === "account_not_linked"
+      ? "This email is registered with a password. Log in with your password."
+      : "Google login failed. Try again."));
+    return () => clearTimeout(timer);
+  }, []);
+
   async function google() {
-    const { error } = await authClient.signIn.social({ provider: "google", callbackURL: next });
+    const { error } = await authClient.signIn.social({
+      provider: "google", callbackURL: next, errorCallbackURL: "/login",
+    });
     if (error) toast.error("Google login failed. Try again.");
   }
-
   return (
     <div className="grid gap-4">
       <form onSubmit={onSubmit} className="grid gap-4">
