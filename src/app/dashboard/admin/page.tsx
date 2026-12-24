@@ -1,37 +1,46 @@
 "use client";
-import { useState } from "react";
 import { useApi } from "@/lib/useApi";
-import { formatDate } from "@/lib/batches";
-import type { Batch } from "@/lib/types";
-import StatusBadge from "@/components/StatusBadge";
+import StatCards from "@/components/StatCards";
+import { StatCardsSkeleton } from "@/components/Skeletons";
+import { BarList, DonutChart, money } from "@/components/Charts";
 
-export default function AllBatches() {
-  const [status, setStatus] = useState("");
-  const { data, error } = useApi<Batch[]>(`/api/admin/batches?status=${status}`);
+type Stats = {
+  totalUsers: number; totalOperators: number; waitingOperators: number;
+  totalBatches: number; totalRevenue: number;
+  revenueByCategory: { category: string; revenue: number }[];
+  ordersByStatus: { status: string; count: number }[];
+};
+
+export default function AdminOverview() {
+  const { data, error } = useApi<Stats>("/api/admin/stats");
+
+  if (error) return <p className="alert alert-error">{error}</p>;
+  if (!data) return (
+    <div className="grid gap-6" aria-hidden>
+      <div className="skeleton h-9 w-40" />
+      <StatCardsSkeleton />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <div className="skeleton h-72 rounded-box" /><div className="skeleton h-72 rounded-box" />
+      </div>
+    </div>
+  );
 
   return (
-    <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">All batches</h1>
-      <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status" className="select max-w-xs">
-        <option value="">All statuses</option><option value="open">Open</option><option value="dispatched">Dispatched</option>
-        <option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>
-      </select>
-      {error ? <p className="alert alert-error">{error}</p> : !data ? <span className="loading loading-dots" /> : data.length === 0 ? <p>No batch found.</p> : (
-        <div className="overflow-x-auto">
-          <table className="table">
-            <thead><tr><th>Batch</th><th>Operator</th><th>Crop</th><th>Harvest</th><th>Sold / Total</th><th>Status</th></tr></thead>
-            <tbody>
-              {data.map((b) => (
-                <tr key={b._id}>
-                  <td>{b.title}</td><td>{b.farmName} ({b.operatorName})</td><td>{b.cropName}</td>
-                  <td className="whitespace-nowrap">{formatDate(b.harvestDate)}</td>
-                  <td>{b.totalKg - b.availableKg} / {b.totalKg} kg</td><td><StatusBadge value={b.status} /></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+    <div className="grid gap-6">
+      <div>
+        <h1 className="page-title">Overview</h1>
+        <p className="mt-1 opacity-70">{data.waitingOperators > 0 ? `${data.waitingOperators} operator(s) awaiting verification.` : "All operators are verified."}</p>
+      </div>
+      <StatCards items={[
+        ["Total users", data.totalUsers],
+        ["Total batches", data.totalBatches],
+        ["Total revenue", money(data.totalRevenue)],
+        ["Awaiting verification", data.waitingOperators],
+      ]} />
+      <div className="grid gap-6 lg:grid-cols-2">
+        <DonutChart title="Revenue by category" rows={data.revenueByCategory.map((r) => ({ name: r.category, value: r.revenue }))} format={money} />
+        <BarList title="Orders by status" rows={data.ordersByStatus.map((r) => ({ name: r.status, value: r.count }))} />
+      </div>
     </div>
   );
 }
