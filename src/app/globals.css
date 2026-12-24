@@ -2,94 +2,136 @@
 @plugin "daisyui" { themes: false; }
 @plugin "daisyui/theme" {
   name: "haat"; default: true; color-scheme: light;
-  --color-base-100: #faf8f3;
-  --color-base-200: #f1ede4;
-  --color-base-300: #ded8cc;
-  --color-base-content: #1c1917;
-  --color-primary: #1b3a4b;
-  --color-primary-content: #ffffff;
-  --color-secondary: #1b3a4b;
-  --color-secondary-content: #ffffff;
-  --color-accent: #d97706;
-  --color-accent-content: #1c1917;
-  --color-neutral: #132936;
-  --color-neutral-content: #faf8f3;
-  --color-info: #0369a1;
+  --color-base-100: #fcfbf7;
+  --color-base-200: #f4f1ea;
+  --color-base-300: #e5e0d5;
+  --color-base-content: #1a1916;
+  --color-primary: #1f3a2e;
+  --color-primary-content: #fcfbf7;
+  --color-secondary: #1f3a2e;
+  --color-secondary-content: #fcfbf7;
+  --color-accent: #b45309;
+  --color-accent-content: #ffffff;
+  --color-neutral: #1a1916;
+  --color-neutral-content: #fcfbf7;
+  --color-info: #1e4d6b;
   --color-info-content: #ffffff;
-  --color-success: #15803d;
+  --color-success: #1e6040;
   --color-success-content: #ffffff;
   --color-warning: #d97706;
-  --color-warning-content: #1c1917;
-  --color-error: #b91c1c;
+  --color-warning-content: #1a1916;
+  --color-error: #a62c22;
   --color-error-content: #ffffff;
-  --radius-field: 0.625rem;
-  --radius-box: 1rem;
+  --radius-field: 0.125rem;
+  --radius-box: 0.25rem;
 }
 
 @theme {
-  --font-display: var(--f-display), sans-serif;
+  --font-display: var(--f-display), Georgia, serif;
   --font-sans: var(--f-body), sans-serif;
+  --color-paper: #fcfbf7;
+  --color-paper-deep: #f4f1ea;
+  --color-ink: #1a1916;
   --color-surface: #ffffff;
-  --color-muted: #57534e;
-  --color-border: #ded8cc;
-  --color-sidebar: #132936;
+  --color-muted: #66625a;
+  --color-border: #e5e0d5;
+  --color-sidebar: #162820;
 }
 
 :root {
-  --kh-primary: #1b3a4b;
-  --kh-sidebar: #132936;
-  --kh-accent: #d97706;
-  --kh-bg: #faf8f3;
+  --kh-paper: #fcfbf7;
+  --kh-paper-deep: #f4f1ea;
+  --kh-ink: #1a1916;
   --kh-surface: #ffffff;
-  --kh-text: #1c1917;
-  --kh-muted: #57534e;
-  --kh-border: #ded8cc;
+  --kh-muted: #66625a;
+  --kh-border: #e5e0d5;
+  --kh-primary: #1f3a2e;
+  --kh-accent: #b45309;
 }
 
 body {
-  background-color: var(--color-base-100);
-  color: var(--color-base-content);
+  background-color: var(--kh-paper);
+  color: var(--kh-ink);
 }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  letter-spacing: -0.015em;
-  color: var(--color-base-content);
+  letter-spacing: -0.025em;
+  color: var(--kh-ink);
 }
 
-/* Shared typography scale */
-.page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
-.section-title { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+/* Editorial magazine typography scale */
+.page-title {
+  @apply font-display text-4xl font-medium leading-[1.08] tracking-tight sm:text-5xl;
+}
+.section-title {
+  @apply font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl;
+}
+.eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted;
+}
 
-/* Consistent card surface */
+/* Minimal editorial surface — airy whitespace, hairline border only */
 .surface-card {
-  @apply rounded-box border border-base-300 bg-surface shadow-sm;
+  background-color: var(--kh-surface);
+  border: 1px solid var(--kh-border);
+  border-radius: 0.25rem;
 }
 
-/* Subtle warm hero surface */
+/* Clean warm editorial hero canvas */
 .hero-surface {
-  background:
-    radial-gradient(56rem 26rem at 86% 10%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 65%),
-    radial-gradient(46rem 24rem at 10% 0%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 65%),
-    var(--color-base-100);
+  background-color: var(--kh-paper);
 }
 
-/* Every form control has a visible border and clear focus ring */
+/* Refined flat editorial buttons */
+.btn {
+  border-radius: 0.125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-outline {
+  border-color: var(--kh-ink);
+  color: var(--kh-ink);
+  background-color: transparent;
+}
+.btn-outline:hover {
+  background-color: var(--kh-ink);
+  color: var(--kh-paper);
+  border-color: var(--kh-ink);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--kh-primary);
+  outline-offset: 2px;
+}
+
+/* Subtle crisp badges */
+.badge {
+  border-radius: 0.125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Clean inputs with visible hairline border and crisp focus ring */
 .input,
 .select,
 .textarea {
-  background-color: var(--color-surface);
-  color: var(--color-base-content);
-  border: 1px solid var(--color-border);
+  background-color: var(--kh-surface);
+  color: var(--kh-ink);
+  border: 1px solid #cfc9bc;
+  border-radius: 0.125rem;
 }
 
 .input:focus,
 .input:focus-within,
 .select:focus,
 .textarea:focus {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--kh-primary);
   outline-offset: 1px;
-  border-color: var(--color-primary);
+  border-color: var(--kh-primary);
 }
 
 .input-error,
@@ -99,11 +141,6 @@ h1, h2, h3 {
   outline-color: var(--color-error);
 }
 
-/* Main amber accent buttons always keep dark, high-contrast text */
-.btn-accent {
-  color: var(--color-accent-content);
-}
-
-/* Footer links share one hover style */
+/* Footer links share one understated hover transition */
 footer a { transition: color 0.15s ease; }
-footer a:hover { color: var(--color-primary); }
+footer a:hover { color: var(--kh-ink); }
