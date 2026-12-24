@@ -20,7 +20,7 @@ export default function Filters() {
   }
 
   return (
-    <form key={params.toString()} onSubmit={onSubmit} className="surface-card mb-8 grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[2fr_1fr_1fr_1fr_0.8fr_0.8fr_auto]">
+    <form key={params.toString()} onSubmit={onSubmit} className="surface-card  mb-8 grid gap-3 p-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[2fr_1fr_1fr_1fr_0.8fr_0.8fr_auto]">
       <input name="search" defaultValue={params.get("search") ?? ""} placeholder="Search title, crop or district" aria-label="Search" className="input input-bordered w-full bg-base-100" />
       <select name="category" defaultValue={params.get("category") ?? ""} aria-label="Category" className="select select-bordered w-full bg-base-100">
         <option value="">All categories</option>
@@ -39,8 +39,8 @@ export default function Filters() {
       <input name="minPrice" type="number" min={0} defaultValue={params.get("minPrice") ?? ""} placeholder="Min ৳/kg" aria-label="Minimum price per kg" className="input input-bordered w-full bg-base-100" />
       <input name="maxPrice" type="number" min={0} defaultValue={params.get("maxPrice") ?? ""} placeholder="Max ৳/kg" aria-label="Maximum price per kg" className="input input-bordered w-full bg-base-100" />
       <div className="flex gap-2">
-        <button type="submit" className="btn btn-primary flex-1 gap-1.5 xl:flex-none">
-          <Search size={16} aria-hidden /> Search
+        <button type="submit" className="btn btn-primary flex-1 gap-3 xl:flex-none">
+          <Search size={20} aria-hidden /> Search
         </button>
         {hasFilters && (
           <button type="button" onClick={() => router.push("/batches")} className="btn btn-outline gap-1" aria-label="Clear filters">
