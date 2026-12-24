@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { formatDate } from "@/lib/batches";
 import type { Batch } from "@/lib/types";
 import StatusBadge from "@/components/StatusBadge";
+import { TableSkeleton } from "@/components/Skeletons";
 import ConfirmModal from "@/components/ConfirmModal";
 import BatchForm from "../add-batch/BatchForm";
 
@@ -44,7 +45,7 @@ export default function MyBatches() {
         </div>
       )}
 
-      {batches === null ? <span className="loading loading-dots" /> : batches.length === 0 ? (
+      {batches === null ? <TableSkeleton rows={4} cols={7} /> : batches.length === 0 ? (
         <p>No batch yet. <Link href="/dashboard/operator/add-batch" className="link link-primary">Add your first batch</Link></p>
       ) : (
         <div className="overflow-x-auto">

@@ -3,6 +3,7 @@ import { useParams } from "next/navigation";
 import { useApi } from "@/lib/useApi";
 import StatCards from "@/components/StatCards";
 import StatusBadge from "@/components/StatusBadge";
+import { TableSkeleton } from "@/components/Skeletons";
 
 type Data = {
   batch: { title: string };
@@ -14,7 +15,7 @@ export default function BatchOrders() {
   const { id } = useParams<{ id: string }>();
   const { data, error } = useApi<Data>(`/api/batches/${id}/orders`);
   if (error) return <p className="alert alert-error">{error}</p>;
-  if (!data) return <span className="loading loading-dots" />;
+  if (!data) return <TableSkeleton rows={4} cols={5} />;
   const { batch, orders, summary } = data;
 
   return (

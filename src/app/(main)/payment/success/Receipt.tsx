@@ -14,7 +14,11 @@ export default function Receipt({ tran, soldOut }: { tran: string; soldOut: bool
   }, [tran]);
 
   if (error) return <p className="alert alert-error">{error}</p>;
-  if (!order) return <span className="loading loading-dots" />;
+  if (!order) return (
+    <div className="grid gap-2" aria-hidden>
+      <div className="skeleton h-6 w-2/3" /><div className="skeleton h-4 w-1/2" /><div className="skeleton h-4 w-3/4" />
+    </div>
+  );
 
   return (
     <div className="grid gap-4">

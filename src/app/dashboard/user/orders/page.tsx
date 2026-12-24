@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useApi } from "@/lib/useApi";
 import { formatDate } from "@/lib/batches";
 import StatusBadge from "@/components/StatusBadge";
+import { TableSkeleton } from "@/components/Skeletons";
 
 type Order = { _id: string; image: string; batchTitle: string; farmName: string; quantityKg: number; totalAmount: number; harvestDate: string; status: string; paymentStatus: string };
 const filters = ["confirmed", "dispatched", "delivered", "cancelled", "failed"];
@@ -19,7 +20,7 @@ export default function MyOrders() {
         <option value="">All</option>
         {filters.map((f) => <option key={f} value={f}>{f}</option>)}
       </select>
-      {error ? <p className="alert alert-error">{error}</p> : !data ? <span className="loading loading-dots" /> : data.length === 0 ? (
+      {error ? <p className="alert alert-error">{error}</p> : !data ? <TableSkeleton rows={5} cols={5} /> : data.length === 0 ? (
         <p>No order here yet. <Link href="/batches" className="link link-primary">Browse harvests</Link></p>
       ) : (
         <div className="overflow-x-auto">

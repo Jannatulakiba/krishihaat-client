@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useApi } from "@/lib/useApi";
 import { formatDate } from "@/lib/batches";
 import StatusBadge from "@/components/StatusBadge";
+import { TableSkeleton } from "@/components/Skeletons";
 
 type Data = {
   totalRevenue: number;
@@ -20,7 +21,7 @@ export default function Transactions() {
       <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status" className="select max-w-xs">
         <option value="">All statuses</option><option value="VALID">Valid</option><option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option>
       </select>
-      {error ? <p className="alert alert-error">{error}</p> : !data ? <span className="loading loading-dots" /> : data.payments.length === 0 ? <p>No transaction found.</p> : (
+      {error ? <p className="alert alert-error">{error}</p> : !data ? <TableSkeleton rows={5} cols={6} /> : data.payments.length === 0 ? <p>No transaction found.</p> : (
         <div className="overflow-x-auto">
           <table className="table">
             <thead><tr><th>Transaction ID</th><th>Buyer</th><th>Operator</th><th>Crop</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead>

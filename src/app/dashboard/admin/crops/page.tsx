@@ -5,6 +5,7 @@ import { api } from "@/lib/api";
 import { CATEGORIES } from "@/lib/constants";
 import Field from "@/components/Field";
 import StatusBadge from "@/components/StatusBadge";
+import { TableSkeleton } from "@/components/Skeletons";
 
 type Crop = { _id: string; name: string; category: string; image: string; season?: string; description?: string; isActive: boolean };
 
@@ -59,7 +60,7 @@ export default function CropsPage() {
         </div>
       </form>
 
-      {crops === null ? <span className="loading loading-dots" /> : crops.length === 0 ? <p>No crop yet. Add the first one above.</p> : (
+      {crops === null ? <TableSkeleton rows={5} cols={6} /> : crops.length === 0 ? <p>No crop yet. Add the first one above.</p> : (
         <div className="overflow-x-auto">
           <table className="table">
             <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Season</th><th>Status</th><th>Actions</th></tr></thead>
