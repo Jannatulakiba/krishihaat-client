@@ -19,7 +19,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="mb-6 text-3xl font-bold">Harvest batches</h1>
+      <h1 className="page-title mb-6">Harvest batches</h1>
       <Filters />
       {batches.length === 0 ? (
         <div className="grid justify-items-center gap-3 py-16 text-center">
@@ -31,11 +31,11 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
       )}
       {totalPages > 1 && (
         <nav aria-label="Pagination" className="mt-10 flex flex-wrap justify-center gap-2">
-          {page > 1 && <Link href={href(page - 1)} className="btn">Previous</Link>}
+          {page > 1 && <Link href={href(page - 1)} className="btn btn-outline">Previous</Link>}
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-            <Link key={p} href={href(p)} aria-current={p === page ? "page" : undefined} className={`btn ${p === page ? "btn-primary" : ""}`}>{p}</Link>
+            <Link key={p} href={href(p)} aria-current={p === page ? "page" : undefined} className={`btn ${p === page ? "btn-primary" : "btn-outline"}`}>{p}</Link>
           ))}
-          {page < totalPages && <Link href={href(page + 1)} className="btn">Next</Link>}
+          {page < totalPages && <Link href={href(page + 1)} className="btn btn-outline">Next</Link>}
         </nav>
       )}
     </section>

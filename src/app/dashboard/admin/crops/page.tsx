@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import { CATEGORIES } from "@/lib/constants";
 import Field from "@/components/Field";
+import StatusBadge from "@/components/StatusBadge";
 
 type Crop = { _id: string; name: string; category: string; image: string; season?: string; description?: string; isActive: boolean };
 
@@ -41,7 +42,7 @@ export default function CropsPage() {
 
   return (
     <div className="grid gap-6">
-      <h1 className="text-2xl font-bold">Manage crops</h1>
+      <h1 className="page-title">Manage crops</h1>
       <form key={editing?._id ?? formKey} onSubmit={onSubmit} className="grid gap-3 md:grid-cols-2">
         <Field label="Name" name="name" defaultValue={editing?.name} required />
         <label className="grid gap-1"><span className="font-medium">Category</span>
@@ -54,7 +55,7 @@ export default function CropsPage() {
         <div className="md:col-span-2"><Field label="Description" name="description" defaultValue={editing?.description} required /></div>
         <div className="flex gap-2 md:col-span-2">
           <button className="btn btn-primary">{editing ? "Save changes" : "Add crop"}</button>
-          {editing && <button type="button" className="btn" onClick={() => setEditing(null)}>Cancel</button>}
+          {editing && <button type="button" className="btn btn-outline" onClick={() => setEditing(null)}>Cancel</button>}
         </div>
       </form>
 
@@ -67,13 +68,13 @@ export default function CropsPage() {
                 <tr key={c._id}>
                   <td><img src={c.image} alt="" className="h-12 w-12 rounded-field object-cover" /></td>
                   <td>{c.name}</td><td>{c.category}</td><td>{c.season}</td>
-                  <td><span className={`badge ${c.isActive ? "badge-success" : "badge-ghost"}`}>{c.isActive ? "Active" : "Inactive"}</span></td>
+                  <td><StatusBadge value={c.isActive ? "active" : "inactive"} /></td>
                   <td className="flex gap-2">
-                    <button className="btn btn-sm" onClick={() => setEditing(c)}>Edit</button>
-                    <button className="btn btn-sm" onClick={() => run(`/api/crops/${c._id}`, "PATCH", { isActive: !c.isActive }, "Status updated")}>
+                    <button className="btn btn-sm btn-outline" onClick={() => setEditing(c)}>Edit</button>
+                    <button className="btn btn-sm btn-outline" onClick={() => run(`/api/crops/${c._id}`, "PATCH", { isActive: !c.isActive }, "Status updated")}>
                       {c.isActive ? "Deactivate" : "Activate"}
                     </button>
-                    <button className="btn btn-sm btn-accent" onClick={() => setDeleting(c)}>Delete</button>
+                    <button className="btn btn-sm btn-error" onClick={() => setDeleting(c)}>Delete</button>
                   </td>
                 </tr>
               ))}
@@ -87,8 +88,8 @@ export default function CropsPage() {
           <div className="modal-box">
             <p>Delete {deleting.name}? This cannot be undone.</p>
             <div className="modal-action">
-              <button className="btn" onClick={() => setDeleting(null)}>Keep</button>
-              <button className="btn btn-accent" onClick={async () => { await run(`/api/crops/${deleting._id}`, "DELETE", null, "Crop deleted"); setDeleting(null); }}>Delete</button>
+              <button className="btn btn-outline" onClick={() => setDeleting(null)}>Keep</button>
+              <button className="btn btn-error" onClick={async () => { await run(`/api/crops/${deleting._id}`, "DELETE", null, "Crop deleted"); setDeleting(null); }}>Delete</button>
             </div>
           </div>
         </dialog>

@@ -11,7 +11,7 @@ export default function AllBatches() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">All batches</h1>
+      <h1 className="page-title">All batches</h1>
       <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status" className="select max-w-xs">
         <option value="">All statuses</option><option value="open">Open</option><option value="dispatched">Dispatched</option>
         <option value="delivered">Delivered</option><option value="cancelled">Cancelled</option>

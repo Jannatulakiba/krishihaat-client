@@ -4,8 +4,8 @@ export default function ConfirmModal({ message, action, onConfirm, onClose }: { 
       <div className="modal-box">
         <p>{message}</p>
         <div className="modal-action">
-          <button className="btn" onClick={onClose}>Keep</button>
-          <button className="btn btn-accent" onClick={onConfirm}>{action}</button>
+          <button className="btn btn-outline" onClick={onClose}>Keep</button>
+          <button className="btn btn-error" onClick={onConfirm}>{action}</button>
         </div>
       </div>
     </dialog>

@@ -15,7 +15,7 @@ export default function Transactions() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">Transactions</h1>
+      <h1 className="page-title">Transactions</h1>
       {data && <p className="text-lg">Total valid revenue: <strong>৳{data.totalRevenue}</strong></p>}
       <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status" className="select max-w-xs">
         <option value="">All statuses</option><option value="VALID">Valid</option><option value="FAILED">Failed</option><option value="CANCELLED">Cancelled</option>

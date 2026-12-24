@@ -15,7 +15,7 @@ export default function BatchCard({ batch }: { batch: Batch }) {
         <p>Harvest: {formatDate(batch.harvestDate)}</p>
         <div className="mt-auto flex items-center justify-between pt-2">
           <span className="text-xl font-bold text-primary">৳{batch.pricePerKg}/kg</span>
-          {batch.availableKg > 0 ? <span>{batch.availableKg} kg left</span> : <span className="badge badge-accent">Sold Out</span>}
+          {batch.availableKg > 0 ? <span>{batch.availableKg} kg left</span> : <span className="badge badge-error">Sold Out</span>}
         </div>
         <Link href={`/batches/${batch._id}`} className="btn btn-primary">View Details</Link>
       </div>

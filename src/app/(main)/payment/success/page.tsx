@@ -8,7 +8,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
   if (!tran) notFound();
   return (
     <section className="mx-auto max-w-lg px-4 py-12">
-      <h1 className="mb-6 text-3xl font-bold">{soldout ? "Payment received, batch sold out" : "Your pre-order is confirmed"}</h1>
+      <h1 className="page-title mb-6">{soldout ? "Payment received, batch sold out" : "Your pre-order is confirmed"}</h1>
       <Receipt tran={tran} soldOut={!!soldout} />
     </section>
   );

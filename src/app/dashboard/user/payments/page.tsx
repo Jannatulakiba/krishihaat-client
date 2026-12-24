@@ -10,7 +10,7 @@ export default function PaymentHistory() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">Payment history</h1>
+      <h1 className="page-title">Payment history</h1>
       {error ? <p className="alert alert-error">{error}</p> : !data ? <span className="loading loading-dots" /> : data.length === 0 ? <p>No payment yet.</p> : (
         <div className="overflow-x-auto">
           <table className="table">

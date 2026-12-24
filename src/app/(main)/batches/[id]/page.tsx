@@ -22,7 +22,7 @@ export default async function BatchDetails({ params }: { params: Promise<{ id: s
     <section className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-2">
       <img src={batch.image} alt={batch.title} className="aspect-[4/3] w-full rounded-box object-cover" />
       <div className="grid content-start gap-4">
-        <h1 className="text-3xl font-bold">{batch.title}</h1>
+        <h1 className="page-title">{batch.title}</h1>
         <p>{batch.description}</p>
         <dl className="grid grid-cols-2 gap-3">
           {facts.map(([k, v]) => <div key={k}><dt className="text-sm opacity-70">{k}</dt><dd className="font-semibold">{v}</dd></div>)}

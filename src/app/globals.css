@@ -14,3 +14,7 @@
   --font-sans: var(--f-body), sans-serif;
 }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* Shared farm-theme typography scale: page titles > section titles > card titles */
+.page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+.section-title { @apply text-2xl font-bold tracking-tight; }

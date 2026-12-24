@@ -35,11 +35,11 @@ export default function MyBatches() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">My batches</h1>
+      <h1 className="page-title">My batches</h1>
 
       {editing && (
         <div className="rounded-box border border-base-300 p-4">
-          <div className="mb-3 flex justify-between"><h2 className="text-xl font-semibold">Edit batch</h2><button className="btn btn-sm" onClick={() => setEditing(null)}>Close</button></div>
+          <div className="mb-3 flex justify-between"><h2 className="text-xl font-semibold">Edit batch</h2><button className="btn btn-sm btn-outline" onClick={() => setEditing(null)}>Close</button></div>
           <BatchForm key={editing._id} batch={editing} onSaved={() => { setEditing(null); load(); }} />
         </div>
       )}
@@ -60,14 +60,14 @@ export default function MyBatches() {
                   <td><StatusBadge value={b.status} /></td>
                   <td>
                     <div className="flex flex-wrap gap-2">
-                      <Link href={`/dashboard/operator/my-batches/${b._id}`} className="btn btn-sm">View Orders</Link>
+                      <Link href={`/dashboard/operator/my-batches/${b._id}`} className="btn btn-sm btn-outline">View Orders</Link>
                       {b.status === "open" && <>
-                        <button className="btn btn-sm" onClick={() => setEditing(b)}>Edit</button>
+                        <button className="btn btn-sm btn-outline" onClick={() => setEditing(b)}>Edit</button>
                         <button className="btn btn-sm btn-primary" onClick={() => setStatus(b, "dispatched")}>Mark Dispatched</button>
-                        <button className="btn btn-sm btn-warning" onClick={() => setPending({ message: `Cancel ${b.title}? Paid orders will become Refund Pending. This cannot be undone.`, action: "Cancel batch", run: () => setStatus(b, "cancelled") })}>Cancel Batch</button>
+                        <button className="btn btn-sm btn-outline btn-error" onClick={() => setPending({ message: `Cancel ${b.title}? Paid orders will become Refund Pending. This cannot be undone.`, action: "Cancel batch", run: () => setStatus(b, "cancelled") })}>Cancel Batch</button>
                       </>}
                       {b.status === "dispatched" && <button className="btn btn-sm btn-primary" onClick={() => setStatus(b, "delivered")}>Mark Delivered</button>}
-                      <button className="btn btn-sm btn-accent" onClick={() => setPending({ message: `Delete ${b.title}? This cannot be undone.`, action: "Delete", run: () => send(`/api/batches/${b._id}`, "DELETE", "Batch deleted") })}>Delete</button>
+                      <button className="btn btn-sm btn-error" onClick={() => setPending({ message: `Delete ${b.title}? This cannot be undone.`, action: "Delete", run: () => send(`/api/batches/${b._id}`, "DELETE", "Batch deleted") })}>Delete</button>
                     </div>
                   </td>
                 </tr>

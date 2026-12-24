@@ -10,7 +10,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   if (await auth.api.getSession({ headers: await headers() })) redirect(target);
   return (
     <section className="mx-auto max-w-md px-4 py-12">
-      <h1 className="mb-6 text-3xl font-bold">Welcome back</h1>
+      <h1 className="page-title mb-6">Welcome back</h1>
       <LoginForm next={target} />
     </section>
   );

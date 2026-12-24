@@ -19,7 +19,7 @@ export default function BatchOrders() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">{batch.title}</h1>
+      <h1 className="page-title">{batch.title}</h1>
       <StatCards items={[["Total orders", summary.totalOrders], ["Kg sold", summary.kgSold], ["Kg left", summary.kgLeft], ["Revenue", `৳${summary.revenue}`]]} />
       {orders.length === 0 ? <p>No paid order for this batch yet.</p> : (
         <div className="overflow-x-auto">

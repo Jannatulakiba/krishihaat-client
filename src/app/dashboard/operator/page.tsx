@@ -8,7 +8,7 @@ export default async function OperatorOverview() {
       {!user.isVerified && (
         <div role="alert" className="alert alert-warning">Your account is waiting for admin verification. You can create batches after you are verified.</div>
       )}
-      <h1 className="text-2xl font-bold">Overview</h1>
+      <h1 className="page-title">Overview</h1>
       <Stats />
     </div>
   );

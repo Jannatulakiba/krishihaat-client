@@ -8,7 +8,7 @@ const sections = [
 export default function About() {
   return (
     <section className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="text-3xl font-bold">How KrishiHaat works</h1>
+      <h1 className="page-title">How KrishiHaat works</h1>
       <p className="mt-4 text-lg">Mangoes, lychees, rice, honey and fish often pass through several middlemen. KrishiHaat lets you order from the farmer group before the harvest.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         {sections.map(([title, steps]) => (

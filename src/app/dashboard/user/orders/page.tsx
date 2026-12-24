@@ -14,7 +14,7 @@ export default function MyOrders() {
 
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">My orders</h1>
+      <h1 className="page-title">My orders</h1>
       <select value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status" className="select max-w-xs capitalize">
         <option value="">All</option>
         {filters.map((f) => <option key={f} value={f}>{f}</option>)}

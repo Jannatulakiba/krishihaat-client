@@ -5,7 +5,7 @@ export default async function AddBatchPage() {
   const user = await requireRole("operator");
   return (
     <div className="grid gap-4">
-      <h1 className="text-2xl font-bold">Add a batch</h1>
+      <h1 className="page-title">Add a batch</h1>
       {user.isVerified ? (
         <>
           <p>{user.farmName}: {user.name} ({user.email})</p>
