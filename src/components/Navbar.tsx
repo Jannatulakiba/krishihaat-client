@@ -2,9 +2,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
+import { CATEGORIES } from "@/lib/constants";
 import Logo from "./Logo";
 
 const links = [["/", "Home"], ["/batches", "Harvest Batches"], ["/assistant", "AI Assistant"], ["/about", "About"]];
@@ -28,11 +29,27 @@ export default function Navbar() {
       className={`font-medium ${path === href ? "text-primary underline underline-offset-8" : ""}`}>{label}</Link>
   ));
 
+  const categoryLinks = CATEGORIES.map((c) => (
+    <Link key={c} href={`/batches?category=${encodeURIComponent(c)}`}
+      className="btn btn-ghost btn-sm justify-start">{c}</Link>
+  ));
+
   return (
     <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <Logo />
-        <div className="hidden gap-8 md:flex">{items}</div>
+        <div className="hidden items-center gap-8 md:flex">
+          {items}
+          <div className="dropdown">
+            <button className="btn btn-ghost btn-sm gap-1 font-medium" aria-haspopup="menu">
+              Categories <ChevronDown size={14} aria-hidden />
+            </button>
+            <div tabIndex={0} className="dropdown-content z-50 mt-2 grid w-52 gap-1 rounded-box border border-base-300 bg-base-100 p-3 shadow-lg">
+              {categoryLinks}
+              <Link href="/batches" className="btn btn-ghost btn-sm justify-start font-semibold text-primary">All batches</Link>
+            </div>
+          </div>
+        </div>
         <div className="flex items-center gap-2">
           {isPending ? <span className="loading loading-spinner" /> : user ? (
             <div className="dropdown dropdown-end">
@@ -57,7 +74,19 @@ export default function Navbar() {
           </button>
         </div>
       </nav>
-      {open && <div className="grid gap-4 border-t border-base-300 p-4 md:hidden">{items}</div>}
+      {open && (
+        <div className="grid gap-4 border-t border-base-300 p-4 md:hidden">
+          {items}
+          <div className="grid gap-2 border-t border-base-300 pt-3">
+            <p className="text-xs font-semibold uppercase tracking-wide text-base-content/60">Categories</p>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((c) => (
+                <Link key={c} href={`/batches?category=${encodeURIComponent(c)}`} onClick={() => setOpen(false)} className="btn btn-xs btn-outline">{c}</Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
