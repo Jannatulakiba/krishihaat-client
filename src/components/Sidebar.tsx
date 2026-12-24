@@ -6,7 +6,7 @@ import { Menu } from "lucide-react";
 
 const menus: Record<string, [string, string][]> = {
     user: [["/dashboard/user", "Overview"], ["/dashboard/user/orders", "My Orders"], ["/dashboard/user/payments", "Payment History"]],
-  operator: [["/dashboard/operator", "Overview"], ["/dashboard/operator/add-batch", "Add a Batch"]],
+  operator: [["/dashboard/operator", "Overview"], ["/dashboard/operator/add-batch", "Add a Batch"], ["/dashboard/operator/my-batches", "My Batches"]],
   admin: [["/dashboard/admin", "Overview"], ["/dashboard/admin/crops", "Crops"], ["/dashboard/admin/users", "Users"]],
 };
 
