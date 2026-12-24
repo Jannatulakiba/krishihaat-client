@@ -15,7 +15,9 @@ export default function BatchForm({ batch, onSaved }: { batch?: Batch; onSaved?:
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api<{ _id: string; name: string }[]>("/api/crops?active=true").then(setCrops).catch((e) => toast.error(e.message));
+    api<{ items?: { _id: string; name: string }[] } | { _id: string; name: string }[]>("/api/crops?active=true&limit=100")
+      .then((res) => setCrops(Array.isArray(res) ? res : res.items ?? []))
+      .catch((e) => toast.error(e.message));
   }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
