@@ -36,13 +36,13 @@ export default function Navbar() {
   ));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100">
+    <header className="sticky top-0 z-40 border-b border-base-300 bg-base-100/95 backdrop-blur-sm">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <Logo />
         <div className="hidden items-center gap-8 md:flex">
           {items}
           <div className="dropdown">
-            <button className="btn btn-ghost btn-sm gap-1 font-medium" aria-haspopup="menu">
+            <button type="button" className="btn btn-ghost btn-sm gap-1 font-medium" aria-haspopup="menu">
               Categories <ChevronDown size={14} aria-hidden />
             </button>
             <div tabIndex={0} className="dropdown-content z-50 mt-2 grid w-52 gap-1 rounded-box border border-base-300 bg-base-100 p-3 shadow-lg">
@@ -52,24 +52,25 @@ export default function Navbar() {
           </div>
         </div>
         <div className="flex items-center gap-2">
-          {isPending ? <span className="loading loading-spinner" /> : user ? (
+          {isPending ? <span className="loading loading-spinner loading-sm" /> : user ? (
             <div className="dropdown dropdown-end">
-              <button className="btn btn-circle btn-ghost avatar" aria-label="Account menu">
+              <button type="button" className="btn btn-circle btn-ghost avatar" aria-label="Account menu">
                 {user.image
                   ? <img src={user.image} alt="" className="h-10 w-10 rounded-full object-cover" />
-                  : <span className="text-lg font-bold">{user.name[0]}</span>}
+                  : <span className="grid h-10 w-10 place-content-center rounded-full bg-base-200 text-lg font-bold text-primary">{user.name[0]}</span>}
               </button>
-              <div tabIndex={0} className="dropdown-content mt-2 grid w-52 gap-2 rounded-box border border-base-300 bg-base-100 p-4">
-                <p className="font-semibold">{user.name}</p>
-                                <StatusBadge value={user.role} />
-                <Link href={`/dashboard/${user.role}`} className="btn btn-sm btn-ghost">Dashboard</Link>                <button onClick={logout} className="btn btn-sm btn-outline">Logout</button>
+              <div tabIndex={0} className="dropdown-content z-50 mt-2 grid w-56 gap-2 rounded-box border border-base-300 bg-base-100 p-4 shadow-lg">
+                <p className="truncate font-semibold">{user.name}</p>
+                <StatusBadge value={user.role} />
+                <Link href={`/dashboard/${user.role}`} className="btn btn-sm btn-ghost justify-start">Dashboard</Link>
+                <button type="button" onClick={logout} className="btn btn-sm btn-outline">Logout</button>
               </div>
             </div>
           ) : (
             <><Link href="/login" className="btn btn-sm btn-ghost">Login</Link>
               <Link href="/register" className="btn btn-sm btn-primary">Register</Link></>
           )}
-          <button className="btn btn-sm btn-ghost md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
+          <button type="button" className="btn btn-sm btn-ghost md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}
           </button>
         </div>

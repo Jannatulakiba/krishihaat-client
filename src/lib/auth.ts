@@ -5,11 +5,21 @@ import { jwt } from "better-auth/plugins";
 import { nextCookies } from "better-auth/next-js";
 import { MongoClient } from "mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/krishihaat");
+const globalForMongo = globalThis as unknown as { __krishihaatMongo?: MongoClient };
+const client = globalForMongo.__krishihaatMongo ?? new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/krishihaat");
+if (process.env.NODE_ENV !== "production") globalForMongo.__krishihaatMongo = client;
+
 const optional = { type: "string", required: false } as const;
+const trustedOrigins = [
+  process.env.BETTER_AUTH_URL,
+  process.env.NEXT_PUBLIC_APP_URL,
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+].filter((origin): origin is string => Boolean(origin));
 
 export const auth = betterAuth({
   database: mongodbAdapter(client.db("Krishihat")),
+  trustedOrigins,
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
   socialProviders: {
     google: { clientId: process.env.GOOGLE_CLIENT_ID ?? "", clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "" },
