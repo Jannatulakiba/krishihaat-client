@@ -2,18 +2,18 @@
 @plugin "daisyui" { themes: false; }
 @plugin "daisyui/theme" {
   name: "haat"; default: true; color-scheme: light;
-  --color-base-100: #fffdf7;
-  --color-base-200: #f5f2ea;
-  --color-base-300: #d6d3d1;
+  --color-base-100: #faf8f3;
+  --color-base-200: #f1ede4;
+  --color-base-300: #ded8cc;
   --color-base-content: #1c1917;
-  --color-primary: #14532d;
+  --color-primary: #1b3a4b;
   --color-primary-content: #ffffff;
-  --color-secondary: #14532d;
+  --color-secondary: #1b3a4b;
   --color-secondary-content: #ffffff;
   --color-accent: #d97706;
   --color-accent-content: #1c1917;
-  --color-neutral: #1c1917;
-  --color-neutral-content: #fffdf7;
+  --color-neutral: #132936;
+  --color-neutral-content: #faf8f3;
   --color-info: #0369a1;
   --color-info-content: #ffffff;
   --color-success: #15803d;
@@ -31,17 +31,19 @@
   --font-sans: var(--f-body), sans-serif;
   --color-surface: #ffffff;
   --color-muted: #57534e;
-  --color-border: #d6d3d1;
+  --color-border: #ded8cc;
+  --color-sidebar: #132936;
 }
 
 :root {
-  --kh-primary: #14532d;
+  --kh-primary: #1b3a4b;
+  --kh-sidebar: #132936;
   --kh-accent: #d97706;
-  --kh-bg: #fffdf7;
+  --kh-bg: #faf8f3;
   --kh-surface: #ffffff;
   --kh-text: #1c1917;
   --kh-muted: #57534e;
-  --kh-border: #d6d3d1;
+  --kh-border: #ded8cc;
 }
 
 body {
@@ -68,7 +70,7 @@ h1, h2, h3 {
 .hero-surface {
   background:
     radial-gradient(56rem 26rem at 86% 10%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 65%),
-    radial-gradient(46rem 24rem at 10% 0%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 65%),
+    radial-gradient(46rem 24rem at 10% 0%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 65%),
     var(--color-base-100);
 }
 
