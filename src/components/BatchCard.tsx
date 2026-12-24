@@ -4,9 +4,16 @@ import { motion } from "motion/react";
 import type { Batch } from "@/lib/types";
 import { formatDate } from "@/lib/batches";
 
-export default function BatchCard({ batch }: { batch: Batch }) {
+export default function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }) {
   return (
-    <motion.article whileHover={{ y: -4 }} className="flex h-full flex-col overflow-hidden rounded-box border border-base-300 bg-base-100">
+    <motion.article
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.4, delay: (index % 3) * 0.08, ease: "easeOut" }}
+      whileHover={{ y: -4 }}
+      className="flex h-full flex-col overflow-hidden rounded-box border border-base-300 bg-base-100"
+    >
       <img src={batch.image} alt={batch.title} className="aspect-[4/3] w-full object-cover" />
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="line-clamp-2 min-h-14 text-lg font-semibold">{batch.title}</h3>

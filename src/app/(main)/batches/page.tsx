@@ -27,7 +27,7 @@ export default async function BatchesPage({ searchParams }: { searchParams: Prom
           <Link href="/batches" className="btn btn-outline">Clear filters</Link>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{batches.map((b) => <BatchCard key={b._id} batch={b} />)}</div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}</div>
       )}
       {totalPages > 1 && (
         <nav aria-label="Pagination" className="mt-10 flex flex-wrap justify-center gap-2">

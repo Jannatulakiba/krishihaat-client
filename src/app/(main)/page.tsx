@@ -24,7 +24,7 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl px-4 py-12">
         <h2 className="section-title mb-6">Open harvest batches</h2>
         {batches.length === 0 ? <p>No harvest is open right now. Please check back soon.</p> : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{batches.map((b) => <BatchCard key={b._id} batch={b} />)}</div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{batches.map((b, i) => <BatchCard key={b._id} batch={b} index={i} />)}</div>
         )}
       </section>
       <section className="bg-base-200">
