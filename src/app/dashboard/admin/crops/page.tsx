@@ -5,19 +5,29 @@ import { api } from "@/lib/api";
 import { CATEGORIES } from "@/lib/constants";
 import Field from "@/components/Field";
 import StatusBadge from "@/components/StatusBadge";
+import ConfirmModal from "@/components/ConfirmModal";
+import Pagination from "@/components/Pagination";
 import { TableSkeleton } from "@/components/Skeletons";
 
 type Crop = { _id: string; name: string; category: string; image: string; season?: string; description?: string; isActive: boolean };
+type Page = { items: Crop[]; page: number; totalPages: number };
 
 export default function CropsPage() {
-  const [crops, setCrops] = useState<Crop[] | null>(null);
+  const [crops, setCrops] = useState<Page | null>(null);
   const [editing, setEditing] = useState<Crop | null>(null);
   const [deleting, setDeleting] = useState<Crop | null>(null);
   const [formKey, setFormKey] = useState(0);
+  const [query, setQuery] = useState("");
+  const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
 
   const load = useCallback(() => {
-    api<Crop[]>("/api/crops").then(setCrops).catch((e) => { setCrops([]); toast.error(e.message); });
-  }, []);
+    const params = new URLSearchParams();
+    if (search) params.set("search", search);
+    params.set("page", String(page));
+    api<Page>(`/api/crops?${params}`).then(setCrops)
+      .catch((e) => { setCrops({ items: [], page: 1, totalPages: 0 }); toast.error(e.message); });
+  }, [search, page]);
   useEffect(load, [load]);
 
   async function run(path: string, method: string, body: object | null, message: string) {
@@ -60,12 +70,23 @@ export default function CropsPage() {
         </div>
       </form>
 
-      {crops === null ? <TableSkeleton rows={5} cols={6} /> : crops.length === 0 ? <p>No crop yet. Add the first one above.</p> : (
+      <form className="flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); setPage(1); setSearch(query.trim()); }}>
+        <input className="input input-sm w-56" placeholder="Search crop name" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <button className="btn btn-primary btn-sm">Search</button>
+        {search && (
+          <button type="button" className="btn btn-outline btn-sm"
+            onClick={() => { setQuery(""); setSearch(""); setPage(1); }}>Clear</button>
+        )}
+      </form>
+
+      {crops === null ? <TableSkeleton rows={5} cols={6} /> : crops.items.length === 0 ? (
+        <p>{search ? "No crop matches your search." : "No crop yet. Add the first one above."}</p>
+      ) : (
         <div className="overflow-x-auto">
           <table className="table">
             <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Season</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
-              {crops.map((c) => (
+              {crops.items.map((c) => (
                 <tr key={c._id}>
                   <td><img src={c.image} alt="" className="h-12 w-12 rounded-field object-cover" /></td>
                   <td>{c.name}</td><td>{c.category}</td><td>{c.season}</td>
@@ -83,17 +104,15 @@ export default function CropsPage() {
           </table>
         </div>
       )}
+      {crops && <Pagination page={crops.page} totalPages={crops.totalPages} onPage={setPage} />}
 
       {deleting && (
-        <dialog open className="modal modal-open">
-          <div className="modal-box">
-            <p>Delete {deleting.name}? This cannot be undone.</p>
-            <div className="modal-action">
-              <button className="btn btn-outline" onClick={() => setDeleting(null)}>Keep</button>
-              <button className="btn btn-error" onClick={async () => { await run(`/api/crops/${deleting._id}`, "DELETE", null, "Crop deleted"); setDeleting(null); }}>Delete</button>
-            </div>
-          </div>
-        </dialog>
+        <ConfirmModal
+          message={`Delete ${deleting.name}? This cannot be undone.`}
+          action="Delete"
+          onConfirm={async () => { await run(`/api/crops/${deleting._id}`, "DELETE", null, "Crop deleted"); setDeleting(null); }}
+          onClose={() => setDeleting(null)}
+        />
       )}
     </div>
   );

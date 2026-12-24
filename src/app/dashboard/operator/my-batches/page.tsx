@@ -6,20 +6,24 @@ import { api } from "@/lib/api";
 import { formatDate } from "@/lib/batches";
 import type { Batch } from "@/lib/types";
 import StatusBadge from "@/components/StatusBadge";
-import { TableSkeleton } from "@/components/Skeletons";
 import ConfirmModal from "@/components/ConfirmModal";
+import Pagination from "@/components/Pagination";
+import { TableSkeleton } from "@/components/Skeletons";
 import BatchForm from "../add-batch/BatchForm";
 
 type Pending = { message: string; action: string; run: () => void };
+type Page = { items: Batch[]; page: number; totalPages: number };
 
 export default function MyBatches() {
-  const [batches, setBatches] = useState<Batch[] | null>(null);
+  const [batches, setBatches] = useState<Page | null>(null);
   const [editing, setEditing] = useState<Batch | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
+  const [page, setPage] = useState(1);
 
   const load = useCallback(() => {
-    api<Batch[]>("/api/batches/mine").then(setBatches).catch((e) => { setBatches([]); toast.error(e.message); });
-  }, []);
+    api<Page>(`/api/batches/mine?page=${page}`).then(setBatches)
+      .catch((e) => { setBatches({ items: [], page: 1, totalPages: 0 }); toast.error(e.message); });
+  }, [page]);
   useEffect(load, [load]);
 
   async function send(path: string, method: string, message: string, body?: object) {
@@ -45,14 +49,14 @@ export default function MyBatches() {
         </div>
       )}
 
-      {batches === null ? <TableSkeleton rows={4} cols={7} /> : batches.length === 0 ? (
+      {batches === null ? <TableSkeleton rows={4} cols={7} /> : batches.items.length === 0 ? (
         <p>No batch yet. <Link href="/dashboard/operator/add-batch" className="link link-primary">Add your first batch</Link></p>
       ) : (
         <div className="overflow-x-auto">
           <table className="table">
             <thead><tr><th>Image</th><th>Batch</th><th>Harvest</th><th>Sold / Total</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
-              {batches.map((b) => (
+              {batches.items.map((b) => (
                 <tr key={b._id}>
                   <td><img src={b.image} alt="" className="h-12 w-12 rounded-field object-cover" /></td>
                   <td><p className="font-semibold">{b.title}</p><p>{b.cropName}</p></td>
@@ -77,6 +81,7 @@ export default function MyBatches() {
           </table>
         </div>
       )}
+      {batches && <Pagination page={batches.page} totalPages={batches.totalPages} onPage={setPage} />}
       {pending && <ConfirmModal message={pending.message} action={pending.action} onConfirm={pending.run} onClose={() => setPending(null)} />}
     </div>
   );
