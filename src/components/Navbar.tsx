@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { CATEGORIES } from "@/lib/constants";
 import Logo from "./Logo";
+import StatusBadge from "./StatusBadge";
 
 const links = [["/", "Home"], ["/batches", "Harvest Batches"], ["/assistant", "AI Assistant"], ["/about", "About"]];
 
@@ -60,9 +61,8 @@ export default function Navbar() {
               </button>
               <div tabIndex={0} className="dropdown-content mt-2 grid w-52 gap-2 rounded-box border border-base-300 bg-base-100 p-4">
                 <p className="font-semibold">{user.name}</p>
-                <span className="badge badge-secondary capitalize">{user.role}</span>
-                <Link href={`/dashboard/${user.role}`} className="btn btn-sm btn-ghost">Dashboard</Link>
-                <button onClick={logout} className="btn btn-sm btn-outline">Logout</button>
+                                <StatusBadge value={user.role} />
+                <Link href={`/dashboard/${user.role}`} className="btn btn-sm btn-ghost">Dashboard</Link>                <button onClick={logout} className="btn btn-sm btn-outline">Logout</button>
               </div>
             </div>
           ) : (

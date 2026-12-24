@@ -4,6 +4,7 @@ import Link from "next/link";
 import { auth } from "@/lib/auth";
 import Logo from "@/components/Logo";
 import Sidebar from "@/components/Sidebar";
+import StatusBadge from "@/components/StatusBadge";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -16,7 +17,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <div className="flex items-center gap-3">
           <Link href="/" className="link">Home</Link>
           {image && <img src={image} alt="" className="h-9 w-9 rounded-full object-cover" />}
-          <span>{name}</span><span className="badge badge-secondary capitalize">{role}</span>
+          <span>{name}</span><StatusBadge value={role ?? "user"} />
         </div>
       </header>
       <div className="flex flex-col md:flex-row">
