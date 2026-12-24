@@ -24,14 +24,14 @@ export default function Hero() {
           <motion.h1 variants={item} className="max-w-2xl text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
             Pre-order this season’s harvest, straight from the farm
           </motion.h1>
-          <motion.p variants={item} className="max-w-xl text-base leading-relaxed text-base-content/75 sm:text-lg">
+          <motion.p variants={item} className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             Reserve your kilos before picking day. Pay securely with SSLCommerz, cut out middlemen, and receive traceable produce straight from verified farmer groups.
           </motion.p>
           <motion.div variants={item} className="flex flex-wrap gap-3 pt-1">
-            <Link href="/batches" className="btn btn-primary gap-2 px-6">
+            <Link href="/batches" className="btn btn-accent gap-2 px-6 font-semibold">
               Browse Harvests <ArrowRight size={17} aria-hidden />
             </Link>
-            <Link href="/register" className="btn btn-outline border-primary/40 text-primary hover:border-primary hover:bg-primary hover:text-primary-content">
+            <Link href="/register" className="btn btn-outline border-primary text-primary hover:border-primary hover:bg-primary hover:text-primary-content">
               Sell Your Harvest
             </Link>
           </motion.div>
@@ -43,9 +43,9 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
           className="surface-card grid gap-4 p-6"
         >
-          <div className="flex items-center justify-between border-b border-base-300/80 pb-3">
+          <div className="flex items-center justify-between border-b border-base-300 pb-3">
             <p className="font-display text-lg font-bold text-primary">Why KrishiHaat</p>
-            <span className="badge badge-secondary badge-sm font-semibold">BDT · SSLCommerz</span>
+            <span className="badge badge-accent badge-sm font-semibold">BDT · SSLCommerz</span>
           </div>
           <ul className="grid gap-4">
             {highlights.map(({ icon: Icon, label, detail }) => (
@@ -55,7 +55,7 @@ export default function Hero() {
                 </span>
                 <div>
                   <p className="font-semibold leading-snug">{label}</p>
-                  <p className="text-sm text-base-content/70">{detail}</p>
+                  <p className="text-sm text-muted">{detail}</p>
                 </div>
               </li>
             ))}

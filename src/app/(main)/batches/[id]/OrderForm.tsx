@@ -41,17 +41,17 @@ export default function OrderForm({ batch, closed }: { batch: Batch; closed: str
   if (!open || !user || reason) {
     return (
       <div className="grid gap-2">
-        <button className="btn btn-primary" disabled={isPending || !!reason}
+        <button className="btn btn-accent font-semibold" disabled={isPending || !!reason}
           onClick={() => (user ? setOpen(true) : router.push(`/login?next=/batches/${batch._id}`))}>
           Pre-order Now
         </button>
-        {reason && <p>{reason}</p>}
+        {reason && <p className="text-sm text-muted">{reason}</p>}
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 rounded-box border border-base-300 p-4">
+    <form onSubmit={onSubmit} className="surface-card grid gap-3 p-4">
       <Field label="Name" value={user.name} readOnly />
       <Field label="Email" value={user.email} readOnly />
       <Field label="Phone" name="phone" type="tel" defaultValue={user.phone ?? ""} required />
@@ -69,7 +69,7 @@ export default function OrderForm({ batch, closed }: { batch: Batch; closed: str
           {n} kg × ৳{batch.pricePerKg} + ৳{batch.deliveryCharge} delivery = <strong>৳{n * batch.pricePerKg + batch.deliveryCharge}</strong>
         </p>
       )}
-      <button className="btn btn-primary" disabled={busy || !valid}>{busy ? "Please wait" : "Proceed to Payment"}</button>
+      <button className="btn btn-accent font-semibold" disabled={busy || !valid}>{busy ? "Please wait" : "Proceed to Payment"}</button>
     </form>
   );
 }

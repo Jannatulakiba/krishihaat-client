@@ -40,19 +40,19 @@ export default function Chat() {
 
   return (
     <div className="grid gap-4">
-      <div className="grid min-h-64 content-start gap-3 rounded-box border border-base-300 p-4" aria-live="polite">
-        {messages.length === 0 && <p>Try: I need 10 kg of good mango in Dhaka this month.</p>}
+      <div className="surface-card grid min-h-64 content-start gap-3 p-4" aria-live="polite">
+        {messages.length === 0 && <p className="text-muted">Try: I need 10 kg of good mango in Dhaka this month.</p>}
         {messages.map((m, i) => (
           <div key={i} className={`chat ${m.from === "you" ? "chat-end" : "chat-start"}`}>
-            <div className={`chat-bubble whitespace-pre-wrap ${m.from === "you" ? "chat-bubble-primary" : ""}`}>{withLinks(m.text)}</div>
+            <div className={`chat-bubble whitespace-pre-wrap ${m.from === "you" ? "chat-bubble-primary" : "border border-base-300 bg-base-200 text-base-content"}`}>{withLinks(m.text)}</div>
           </div>
         ))}
         {busy && <span className="loading loading-dots" aria-label="Thinking" />}
         {error && <p className="alert alert-error">{error}</p>}
       </div>
       <form onSubmit={send} className="flex gap-2">
-        <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} aria-label="Your question" placeholder="Ask about open harvests" className="input w-full" />
-        <button className="btn btn-primary" disabled={busy || !input.trim()}>Send</button>
+        <input value={input} onChange={(e) => setInput(e.target.value)} maxLength={500} aria-label="Your question" placeholder="Ask about open harvests" className="input input-bordered w-full bg-surface" />
+        <button className="btn btn-accent font-semibold" disabled={busy || !input.trim()}>Send</button>
       </form>
     </div>
   );

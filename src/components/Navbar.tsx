@@ -68,7 +68,7 @@ export default function Navbar() {
             </div>
           ) : (
             <><Link href="/login" className="btn btn-sm btn-ghost">Login</Link>
-              <Link href="/register" className="btn btn-sm btn-primary">Register</Link></>
+              <Link href="/register" className="btn btn-sm btn-accent font-semibold">Register</Link></>
           )}
           <button type="button" className="btn btn-sm btn-ghost md:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu" aria-expanded={open}>
             {open ? <X /> : <Menu />}

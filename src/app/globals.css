@@ -2,34 +2,104 @@
 @plugin "daisyui" { themes: false; }
 @plugin "daisyui/theme" {
   name: "haat"; default: true; color-scheme: light;
-  --color-base-100: #fafbf7; --color-base-200: #eef3e8; --color-base-300: #d4dcc6;
-  --color-base-content: #16261a;
-  --color-primary: #1a5232; --color-primary-content: #ffffff;
-  --color-secondary: #eab308; --color-secondary-content: #291c00;
-  --color-accent: #9f2c44; --color-accent-content: #ffffff;
-  --radius-field: 0.625rem; --radius-box: 1rem;
+  --color-base-100: #fffdf7;
+  --color-base-200: #f5f2ea;
+  --color-base-300: #d6d3d1;
+  --color-base-content: #1c1917;
+  --color-primary: #14532d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #14532d;
+  --color-secondary-content: #ffffff;
+  --color-accent: #d97706;
+  --color-accent-content: #1c1917;
+  --color-neutral: #1c1917;
+  --color-neutral-content: #fffdf7;
+  --color-info: #0369a1;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #1c1917;
+  --color-error: #b91c1c;
+  --color-error-content: #ffffff;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
 }
+
 @theme {
   --font-display: var(--f-display), sans-serif;
   --font-sans: var(--f-body), sans-serif;
+  --color-surface: #ffffff;
+  --color-muted: #57534e;
+  --color-border: #d6d3d1;
 }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.015em; }
 
-/* Shared farm-theme typography scale: page titles > section titles > card titles */
+:root {
+  --kh-primary: #14532d;
+  --kh-accent: #d97706;
+  --kh-bg: #fffdf7;
+  --kh-surface: #ffffff;
+  --kh-text: #1c1917;
+  --kh-muted: #57534e;
+  --kh-border: #d6d3d1;
+}
+
+body {
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+  color: var(--color-base-content);
+}
+
+/* Shared typography scale */
 .page-title { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
 .section-title { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
 
-/* Reusable warm surface card */
+/* Consistent card surface */
 .surface-card {
-  @apply rounded-box border border-base-300 bg-base-100 shadow-sm;
+  @apply rounded-box border border-base-300 bg-surface shadow-sm;
 }
 
-/* Soft harvest glow used on hero background */
+/* Subtle warm hero surface */
 .hero-surface {
   background:
-    radial-gradient(60rem 28rem at 85% 10%, color-mix(in srgb, var(--color-secondary) 16%, transparent), transparent 65%),
-    radial-gradient(46rem 24rem at 10% 0%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 65%),
+    radial-gradient(56rem 26rem at 86% 10%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 65%),
+    radial-gradient(46rem 24rem at 10% 0%, color-mix(in srgb, var(--color-primary) 9%, transparent), transparent 65%),
     var(--color-base-100);
+}
+
+/* Every form control has a visible border and clear focus ring */
+.input,
+.select,
+.textarea {
+  background-color: var(--color-surface);
+  color: var(--color-base-content);
+  border: 1px solid var(--color-border);
+}
+
+.input:focus,
+.input:focus-within,
+.select:focus,
+.textarea:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+.input-error,
+.input-error:focus,
+.input-error:focus-within {
+  border-color: var(--color-error);
+  outline-color: var(--color-error);
+}
+
+/* Main amber accent buttons always keep dark, high-contrast text */
+.btn-accent {
+  color: var(--color-accent-content);
 }
 
 /* Footer links share one hover style */
