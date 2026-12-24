@@ -33,9 +33,9 @@ export default function AdminOverview() {
       </div>
       <StatCards items={[
         ["Total users", data.totalUsers],
+        ["Total operators", `${data.totalOperators} (${data.waitingOperators} waiting)`],
         ["Total batches", data.totalBatches],
         ["Total revenue", money(data.totalRevenue)],
-        ["Awaiting verification", data.waitingOperators],
       ]} />
       <div className="grid gap-6 lg:grid-cols-2">
         <DonutChart title="Revenue by category" rows={data.revenueByCategory.map((r) => ({ name: r.category, value: r.revenue }))} format={money} />
