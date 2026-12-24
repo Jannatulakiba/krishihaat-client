@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
 
-const links = [["/", "Home"], ["/batches", "Harvest Batches"], ["/about", "About"]];
+const links = [["/", "Home"], ["/batches", "Harvest Batches"], ["/assistant", "AI Assistant"], ["/about", "About"]];
 
 export default function Navbar() {
   const path = usePathname();

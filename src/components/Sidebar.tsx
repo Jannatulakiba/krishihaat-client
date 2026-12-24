@@ -18,7 +18,7 @@ export default function Sidebar({ role }: { role: string }) {
       <button onClick={() => setOpen(!open)} className="btn btn-ghost btn-sm" aria-label="Toggle sidebar" aria-expanded={open}><Menu /></button>
       {open && (
         <nav className="mt-2 grid gap-1 md:w-48">
-          {(menus[role] ?? []).map(([href, label]) => (
+                    {[...(menus[role] ?? []), ["/dashboard/profile", "Profile"]].map(([href, label]) => (
             <Link key={href} href={href} className={`btn btn-sm justify-start ${path === href ? "btn-primary" : "btn-ghost"}`}>{label}</Link>
           ))}
         </nav>
