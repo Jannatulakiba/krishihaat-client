@@ -6,7 +6,7 @@ import Filters from "./Filters";
 export default async function BatchesPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const query = new URLSearchParams();
-  for (const k of ["search", "category", "district", "sort", "page"]) if (sp[k]) query.set(k, String(sp[k]));
+  for (const k of ["search", "category", "district", "sort", "page", "minPrice", "maxPrice"]) if (sp[k]) query.set(k, String(sp[k]));
   query.set("limit", "9");
   const { batches, page, totalPages } = await getBatches(query.toString());
 
