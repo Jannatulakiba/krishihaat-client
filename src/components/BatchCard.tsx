@@ -9,15 +9,19 @@ export default function BatchCard({ batch, index = 0 }: { batch: Batch; index?: 
   const soldOut = batch.availableKg <= 0;
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.4, delay: (index % 3) * 0.07, ease: "easeOut" }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.4, delay: (index % 3) * 0.08, ease: "easeOut" }}
       whileHover={{ y: -4 }}
-      className="surface-card flex h-full flex-col overflow-hidden transition-shadow hover:shadow-md"
+      className="surface-card group flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-md"
     >
       <div className="relative overflow-hidden bg-base-200">
-        <img src={batch.image} alt={batch.title} className="aspect-[4/3] w-full object-cover transition-transform duration-300 hover:scale-[1.03]" />
+        <img
+          src={batch.image}
+          alt={batch.title}
+          className="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+        />
         <span className="badge badge-sm absolute left-3 top-3 border border-base-300 bg-surface/95 font-medium text-base-content shadow-sm">
           {batch.cropName}
         </span>

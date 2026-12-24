@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Hind_Siliguri } from "next/font/google";
 import { Toaster } from "sonner";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--f-display" });
@@ -12,7 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-theme="haat" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-screen font-sans antialiased">
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Toaster richColors position="top-center" />
       </body>
     </html>
