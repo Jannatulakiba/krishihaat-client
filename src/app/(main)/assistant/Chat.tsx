@@ -19,8 +19,7 @@ export default function Chat() {
   const [error, setError] = useState("");
 
   if (isPending) return <span className="loading loading-dots" />;
-  if (!data) return <p><Link href="/login?next=/assistant" className="link link-primary">Log in</Link> as a buyer to ask the assistant.</p>;
-  if (data.user.role !== "user") return <p>The assistant is for buyer accounts.</p>;
+  if (!data) return <p><Link href="/login?next=/assistant" className="link link-primary">Log in</Link> to ask the assistant.</p>;
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
